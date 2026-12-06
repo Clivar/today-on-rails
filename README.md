@@ -39,7 +39,7 @@ Three layouts, each with an always-on (dim) twin that keeps the clock and text i
 |---|---|---|
 | clear | nothing coming up soon | big clock, "Free until 18:00 / tomorrow 09:00 / Monday 10:00 / 12 Nov", weather, heart rate, steps |
 | next | an event starts within *Show the next event from* (default 6 h), or one is on | smaller clock, "6:00 PM · IN 58 MIN" (another day: "TOMORROW 7:00 AM · IN 11 H") or "NOW · 25 MIN LEFT", the title, what else that day, a lime arc to the event |
-| Today card | *while an event is on* (default on) and/or *before an event* (default 30 min) | the event large, its time span ("Tomorrow 12:30 AM" when it's on another day), the next two items ("Tomorrow 9:00 Dentist") |
+| Today card | *while an event is on* (default on) and/or *before an event* (default 30 min) | the event large, its time span ("Tomorrow 12:30 AM" when it's on another day), the next two items ("Tomorrow 9:00 Dentist"), today's date top right ("Fri 5") |
 
 The rail shows the next 12 hours: calendar events as rings, reminders (events without duration) as
 dots, a white dot for now. A lime arc runs from now to the event once it is within the phone's
@@ -208,9 +208,10 @@ Brussels · 31/10 · cfg next=360 focus=15 during=1 ready=60 rail=180 buzz=start
   the settings, in this order (missing → 360 / 30 / 1 / 0 / 180 / none); `ready` is the "get ready" Today
   card for events with a place, `rail` how close an event must be for the lime arc (the phone's *Green
   rail*), `buzz` the moments the watch vibrates, `sent` when the phone sent the text. The phone resends at
-  least every 6 h; when `sent` is over 8 h old the face shows "No update since Sat 18:08" in orange instead
-  of "Nothing planned" / "Nothing else today" / the Today card's list (the phone or Gadgetbridge has
-  stopped; what the face shows may be wrong). No `sent`: never shown.
+  least every 6 h; when `sent` is over 12 h old (room for Android holding the phone's job back
+  overnight) the face shows "No update since Sat 18:08" in orange instead of "Nothing planned" /
+  "Nothing else today" / the Today card's list (the phone or Gadgetbridge has stopped; what the face
+  shows may be wrong). No `sent`: never shown.
 - Items: `R` reminder (a moment) or `C` calendar event with an optional end time (`C@` = it has a place), 24-hour times, then the
   title (never containing ` · `). A time earlier than the previous one is on the next day; an end
   earlier than its start is after midnight.

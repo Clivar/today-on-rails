@@ -128,7 +128,7 @@ connected" to the watch since** — its "connect when Bluetooth is on" setting w
 makes it reconnect after an update. Fixed by reconnecting and turning that setting on (with the owner's
 OK; "Start automatically" was already on).
 
-- New: the phone sends `sent=D/MTHH:MM` in the cfg; after 8 h without an update the face says "No update
+- New: the phone sends `sent=D/MTHH:MM` in the cfg; after 12 h without an update (8 h until 2026-12-06: false alarms) the face says "No update
   since Sat 18:08" in orange where it would claim "Nothing planned" / "Nothing else today" / the next
   items (lit layouts and the dim clear layout). Tests: `tests/watch/stale.test.mjs`, agenda and parity.
 - The temperature: the app still uses its default coordinates (central Brussels). Model temperature for

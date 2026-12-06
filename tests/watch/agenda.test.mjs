@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   parseAgenda, chooseLayout, itemsAfter, moreSameDay, freeUntil, formatIn, formatLeft, formatSpan, formatWhen, railTarget,
-  eventLabel, isWrappingUp, DEFAULT_SETTINGS,
+  formatDate, formatShortDate, eventLabel, isWrappingUp, DEFAULT_SETTINGS,
 } from '../../watchface/src/data/agenda.js'
 
 const AGENDA =
@@ -156,10 +156,10 @@ test('stale agenda: a notice once the last update is older than STALE_MIN', asyn
   const now = { year: 2026, month: 11, day: 9, hours: 19, minutes: 30, weekDay: 1 }
   const text = (sent) => `Brussels · 9/11 · cfg next=360 focus=30 rail=180 buzz=start${sent} · C21:00-22:00 Call`
   const notice = (sent, is24 = true) => staleNotice(parseAgenda(text(sent), now), now, is24)
-  assert.equal(STALE_MIN, 8 * 60)
+  assert.equal(STALE_MIN, 12 * 60)
   assert.equal(notice(' sent=9/11T19:14'), null) // fresh
-  assert.equal(notice(' sent=9/11T11:31'), null) // 7 h 59 min: the phone resends every 6 h at least
-  assert.equal(notice(' sent=9/11T11:30'), 'No update since 11:30') // the same day: just the time
+  assert.equal(notice(' sent=9/11T07:31'), null) // 11 h 59 min: a 6 h resend held back by Doze is still fine
+  assert.equal(notice(' sent=9/11T07:30'), 'No update since 07:30') // the same day: just the time
   assert.equal(notice(' sent=7/11T18:08'), 'No update since Sat 18:08')
   assert.equal(notice(' sent=7/11T18:08', false), 'No update since Sat 6:08 PM')
   assert.equal(notice(''), null) // an older phone app that doesn't send the time: never stale
@@ -175,4 +175,10 @@ test('the longest stale notice fits every line that shows it', async () => {
   const longest = 'No update since Wed 12:58 PM'
   assert.ok(textWidth(longest, 'medium', 20) <= 290, 'clear: Free until line') // freeUntil.js MAX_W
   assert.ok(textWidth(longest, 'medium', 18) <= 246, 'next: the line under the title; Today card list')
+})
+
+test('dates: "Fri 23 Oct" on the clock layouts, "Fri 5" on the Today card', () => {
+  assert.equal(formatDate(5, 23, 10), 'Fri 23 Oct')
+  assert.equal(formatShortDate(5, 5), 'Fri 5')
+  assert.equal(formatShortDate(0, 31), 'Sun 31')
 })

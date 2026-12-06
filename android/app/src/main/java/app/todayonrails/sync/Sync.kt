@@ -59,7 +59,7 @@ object Sync {
 
         // Skip identical updates: saves Bluetooth traffic and work on the watch. Compared without the
         // send time (it changes every time); identical data is still resent every 6 h, which keeps the
-        // watch's "No update since …" notice (after 8 h) away while the phone and Gadgetbridge work.
+        // watch's "No update since …" notice (after 12 h) away while the phone and Gadgetbridge work.
         val same = AgendaText.build(settings.city, now.toLocalDate(), events, watch, withWeather = forecast != null)
         val hash = same.hashCode() * 31 + settings.cachedWeatherAt.hashCode()
         val recent = System.currentTimeMillis() - settings.lastSentAt < RESEND_AFTER_MS

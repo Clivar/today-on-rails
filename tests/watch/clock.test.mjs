@@ -6,6 +6,8 @@ import assert from 'node:assert/strict'
 import { METRICS } from '../../watchface/src/ui/metrics.js'
 import { slotLayout, glyphBox } from '../../watchface/src/ui/clockSlots.js'
 import { CLOCK, SMALL_CLOCK } from '../../watchface/src/ui/clockSizes.js'
+import { railPoint, INNER } from '../../watchface/src/ui/railGeometry.js'
+import { W } from '../../watchface/src/ui/theme.js'
 
 const clocks = [
   ['clear', 'digits', CLOCK.clear.size],
@@ -24,8 +26,18 @@ for (const [name, font, size] of clocks) {
   })
 }
 
-test('the widest 24-hour time ends before the 3 o\'clock numeral', () => {
-  const slots = slotLayout('23:58', 'digits', CLOCK.clear.size, CLOCK.clear.left)
-  const last = slots[slots.length - 1]
-  assert.ok(last.x + last.w <= 350, `ends at ${last.x + last.w}`)
-})
+for (const name of ['clear', 'next']) {
+  const { size, left } = CLOCK[name]
+  const slots = slotLayout('23:58', 'digits', size, left)
+  const end = slots[slots.length - 1].x + slots[slots.length - 1].w
+
+  test(`${name} clock: a 24-hour time is centred on the screen`, () => {
+    assert.ok(Math.abs((left + end) / 2 - W / 2) <= 0.5, `spans ${left}–${end}`)
+  })
+
+  test(`${name} clock: the widest 24-hour time ends before the 3 o'clock numeral`, () => {
+    // The numeral "3" is centred on the inner ring (components/rail.js numeral); keep 3 px from its left edge
+    const numeralLeft = railPoint(3, INNER)[0] - (METRICS.bold.widths['3'] * 15) / 2
+    assert.ok(end <= numeralLeft - 3, `ends at ${end}, numeral starts at ${numeralLeft.toFixed(1)}`)
+  })
+}

@@ -34,8 +34,8 @@ import { railHour, railTarget, startsOnRail, formatTime } from '../data/agenda.j
 export const AVOID = {
   // date row, complications row
   clock: [[36, 36, 356, 68], [36, 358, 288, 402]],
-  // Today card: small clock, the event block, the list (components/upNext.js RIGHT)
-  card: [[36, 36, 160, 76], [36, 110, 356, 300], [36, 326, 340, 392]],
+  // Today card: small clock, short date, the event block, the list (components/upNext.js RIGHT)
+  card: [[36, 36, 160, 76], [256, 36, 356, 76], [36, 110, 356, 300], [36, 326, 340, 392]],
 }
 
 const ELAPSED = 0x4a6b22 // dim lime: the part of an ongoing event that's behind you

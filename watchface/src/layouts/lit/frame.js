@@ -1,5 +1,5 @@
 // The parts the lit layouts share: background, rail, date, battery, big clock and complications.
-// Each part is made the first time a layout needs it (ui/lazy.js: the Today card never makes the date,
+// Each part is made the first time a layout needs it (ui/lazy.js: the Today card never makes the long date,
 // battery, big clock or complications), and kept.
 //
 // Widgets stack in creation order, so the order is fixed here:

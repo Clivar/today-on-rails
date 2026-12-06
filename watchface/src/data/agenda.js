@@ -282,9 +282,11 @@ export function freeUntil(agenda, next, is24) {
 }
 
 // The phone sends the agenda at least every 6 hours while it and Gadgetbridge work (and the watch
-// fetches it within about 30 min). Older than this, something in that chain has stopped (Gadgetbridge
-// lost the watch after an update, the phone app stopped syncing…) and what the face shows may be wrong.
-export const STALE_MIN = 8 * 60
+// fetches it within about 30 min), but Android can hold the phone's job back for hours (Doze while the
+// phone lies still overnight, app standby). 12 h covers that, so no false alarms; older than this,
+// something in the chain has stopped (Gadgetbridge lost the watch after an update, the phone app
+// stopped syncing…) and what the face shows may be wrong.
+export const STALE_MIN = 12 * 60
 
 // "No update since 18:08" / "No update since Sat 18:08" when the agenda is that old, else null.
 // Agendas from phone apps that don't send the time are never stale.
@@ -319,4 +321,9 @@ export function formatWhen(item, is24, withSuffix = true) {
 // weekDay: 0 = Sunday
 export function formatDate(weekDay, day, month) {
   return `${DAYS[weekDay]} ${day} ${MONTHS[month - 1]}`
+}
+
+// "Fri 5", the Today card's date (weekDay: 0 = Sunday)
+export function formatShortDate(weekDay, day) {
+  return `${DAYS[weekDay]} ${day}`
 }
