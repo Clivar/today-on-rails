@@ -220,6 +220,10 @@ given, find the pairing port with a port scan of 30000–50000 (`adb pair ip:por
 - `tools/device/`: `install-zab.sh` (push + open in Gadgetbridge + tap Install), `watchshot.sh`
   (Gadgetbridge's "Take Screenshot" → BMP → PNG in `/tmp/gbphone`), `wake.sh` (Find lost device → stop;
   this vibrates the watch), `tapdesc.sh "<text>"` (tap by text/content-desc), `sendweather.sh "<text>"`.
+  They use the enabled Gadgetbridge build (`gbpackage.sh`; since 2026-12 the owner runs
+  `…gadgetbridge.nightly_nopebble`, the release one disabled); `GB=<package>` overrides it.
+  Gadgetbridge ignores "Take Screenshot" while an install is still finishing ("busy with Flashing
+  firmware"): retake.
 - Screenshot quirks: BMPs are 400×450 (10 px padding right), top-down, 24-bit — sometimes 16-bit RGB565
   frames caught mid-redraw (retake); filenames use a 12-hour clock (sort by mtime). A screenshot taken
   while the worn watch is dimmed shows the always-on widgets (not the dim brightness).

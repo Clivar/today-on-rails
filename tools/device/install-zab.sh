@@ -2,13 +2,14 @@
 ADB=$(command -v adb) || { echo "adb not found (Android platform-tools)"; exit 1; }
 adb() { timeout 30 "$ADB" "$@"; }  # a dropped wireless connection must not hang the script
 mkdir -p /tmp/gbphone
+. "$(dirname "$0")/gbpackage.sh"
 # Install a .zab via Gadgetbridge: push into its files dir, open the installer, tap Install
 set -e
-ZAB="$1"; F=/sdcard/Android/data/nodomain.freeyourgadget.gadgetbridge/files
+ZAB="$1"; F=$GB_FILES
 name=$(basename "$ZAB")
 adb push "$ZAB" "$F/$name" >/dev/null
 adb shell am start -a android.intent.action.VIEW -t application/octet-stream -d "file://$F/$name" \
-  -n nodomain.freeyourgadget.gadgetbridge/.activities.install.FileInstallerActivity >/dev/null
+  -n "$GB/$GB_CLASS.activities.install.FileInstallerActivity" >/dev/null
 for i in $(seq 1 20); do
   adb shell uiautomator dump /sdcard/gb_ui.xml >/dev/null 2>&1; adb pull /sdcard/gb_ui.xml /tmp/gbphone/ui.xml >/dev/null
   b=$(python3 -I - <<'PY'
