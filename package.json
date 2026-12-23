@@ -13,6 +13,6 @@
   },
   "devDependencies": {
     "@zeppos/device-types": "4.0.0",
-    "@zeppos/zeus-cli": "1.9.3"
+    "@zeppos/zeus-cli": "1.10.3"
   }
 }
